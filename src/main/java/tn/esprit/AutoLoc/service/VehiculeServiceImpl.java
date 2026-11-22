@@ -5,13 +5,16 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import tn.esprit.AutoLoc.domain.Agence;
+import tn.esprit.AutoLoc.domain.Contrat;
 import tn.esprit.AutoLoc.domain.Equipement;
 import tn.esprit.AutoLoc.domain.Vehicule;
 import tn.esprit.AutoLoc.exception.ResourceNotFoundException;
 import tn.esprit.AutoLoc.mapper.EquipementMapper;
 import tn.esprit.AutoLoc.mapper.VehiculeMapper;
 import tn.esprit.AutoLoc.repository.IAgenceRepository;
+import tn.esprit.AutoLoc.repository.IContratRepository;
 import tn.esprit.AutoLoc.repository.IEquipementRepository;
+import tn.esprit.AutoLoc.repository.IMaintenanceRepository;
 import tn.esprit.AutoLoc.repository.IVehiculeRepository;
 import tn.esprit.AutoLoc.web.dto.EquipementDTO;
 import tn.esprit.AutoLoc.web.dto.VehiculeDTO;
@@ -23,6 +26,8 @@ public class VehiculeServiceImpl implements IVehiculeService {
     private final IVehiculeRepository vehiculeRepository;
     private final IAgenceRepository agenceRepository;
     private final IEquipementRepository equipementRepository;
+    private final IContratRepository contratRepository;
+    private final IMaintenanceRepository maintenanceRepository;
     private final EquipementMapper equipementMapper;
     private final VehiculeMapper vehiculeMapper;
 
@@ -92,6 +97,26 @@ public class VehiculeServiceImpl implements IVehiculeService {
         }
         vehicule.getEquipements().add(equipement);
         return vehiculeMapper.toDTO(vehiculeRepository.save(vehicule));
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<VehiculeDTO> findByContratId(Long idContrat) {
+        Contrat contrat = contratRepository.findById(idContrat)
+                .orElseThrow(() -> new ResourceNotFoundException("Contrat", idContrat));
+        if (contrat.getReservation() == null || contrat.getReservation().getVehicule() == null) {
+            return List.of();
+        }
+        return vehiculeMapper.toDTOList(List.of(contrat.getReservation().getVehicule()));
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<VehiculeDTO> findByMaintenanceId(Long idMaintenance) {
+        if (!maintenanceRepository.existsById(idMaintenance)) {
+            throw new ResourceNotFoundException("Maintenance", idMaintenance);
+        }
+        return vehiculeMapper.toDTOList(vehiculeRepository.findByMaintenancesIdMaintenance(idMaintenance));
     }
 
     private Vehicule getEntity(Long id) {

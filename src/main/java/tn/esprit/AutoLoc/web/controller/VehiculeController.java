@@ -43,6 +43,22 @@ public class VehiculeController {
         return vehiculeService.findById(id);
     }
 
+    @Operation(summary = "Lister les véhicules associés à un contrat")
+    @ApiResponse(responseCode = "200", description = "Liste des véhicules")
+    @ApiResponse(responseCode = "404", description = "Contrat introuvable")
+    @GetMapping("/contrat/{idContrat}")
+    public List<VehiculeDTO> findByContratId(@PathVariable Long idContrat) {
+        return vehiculeService.findByContratId(idContrat);
+    }
+
+    @Operation(summary = "Lister les véhicules associés à une maintenance")
+    @ApiResponse(responseCode = "200", description = "Liste des véhicules")
+    @ApiResponse(responseCode = "404", description = "Maintenance introuvable")
+    @GetMapping("/maintenance/{idMaintenance}")
+    public List<VehiculeDTO> findByMaintenanceId(@PathVariable Long idMaintenance) {
+        return vehiculeService.findByMaintenanceId(idMaintenance);
+    }
+
     @Operation(summary = "Créer un véhicule")
     @ApiResponse(responseCode = "201", description = "Véhicule créé")
     @ApiResponse(responseCode = "400", description = "Données invalides")

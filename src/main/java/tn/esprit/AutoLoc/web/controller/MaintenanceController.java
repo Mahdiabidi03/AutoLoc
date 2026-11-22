@@ -42,6 +42,14 @@ public class MaintenanceController {
         return maintenanceService.findById(id);
     }
 
+    @Operation(summary = "Lister les maintenances associées à un véhicule")
+    @ApiResponse(responseCode = "200", description = "Liste des maintenances")
+    @ApiResponse(responseCode = "404", description = "Véhicule introuvable")
+    @GetMapping("/vehicule/{idVehicule}")
+    public List<MaintenanceDTO> findByVehiculeId(@PathVariable Long idVehicule) {
+        return maintenanceService.findByVehiculeId(idVehicule);
+    }
+
     @Operation(summary = "Créer une maintenance")
     @ApiResponse(responseCode = "201", description = "Maintenance créée")
     @ApiResponse(responseCode = "400", description = "Données invalides")

@@ -12,6 +12,7 @@ import tn.esprit.AutoLoc.mapper.ContratMapper;
 import tn.esprit.AutoLoc.mapper.PaiementMapper;
 import tn.esprit.AutoLoc.repository.IContratRepository;
 import tn.esprit.AutoLoc.repository.IReservationRepository;
+import tn.esprit.AutoLoc.repository.IVehiculeRepository;
 import tn.esprit.AutoLoc.web.dto.ContratDTO;
 
 @Service
@@ -20,6 +21,7 @@ public class ContratServiceImpl implements IContratService {
 
     private final IContratRepository contratRepository;
     private final IReservationRepository reservationRepository;
+    private final IVehiculeRepository vehiculeRepository;
     private final ContratMapper contratMapper;
     private final PaiementMapper paiementMapper;
 
@@ -73,6 +75,15 @@ public class ContratServiceImpl implements IContratService {
             throw new ResourceNotFoundException("Contrat", id);
         }
         contratRepository.deleteById(id);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<ContratDTO> findByVehiculeId(Long idVehicule) {
+        if (!vehiculeRepository.existsById(idVehicule)) {
+            throw new ResourceNotFoundException("Vehicule", idVehicule);
+        }
+        return contratMapper.toDTOList(contratRepository.findByReservationVehiculeIdVehicule(idVehicule));
     }
 
     private Contrat getEntity(Long id) {

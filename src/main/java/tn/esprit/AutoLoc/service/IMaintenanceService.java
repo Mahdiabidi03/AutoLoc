@@ -10,4 +10,5 @@ public interface IMaintenanceService {
     MaintenanceDTO update(Long id, MaintenanceDTO dto);
     void deleteById(Long id);
     MaintenanceDTO affecterMaintenanceAVehicule(Long idVehicule, MaintenanceDTO maintenanceDTO);
+    List<MaintenanceDTO> findByVehiculeId(Long idVehicule);
 }

@@ -84,6 +84,15 @@ public class MaintenanceServiceImpl implements IMaintenanceService {
         return maintenanceMapper.toDTO(maintenanceRepository.save(maintenance));
     }
 
+    @Override
+    @Transactional(readOnly = true)
+    public List<MaintenanceDTO> findByVehiculeId(Long idVehicule) {
+        if (!vehiculeRepository.existsById(idVehicule)) {
+            throw new ResourceNotFoundException("Vehicule", idVehicule);
+        }
+        return maintenanceMapper.toDTOList(maintenanceRepository.findByVehiculeIdVehicule(idVehicule));
+    }
+
     private Maintenance getEntity(Long id) {
         return maintenanceRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Maintenance", id));
