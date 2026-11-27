@@ -2,7 +2,7 @@ package tn.esprit.AutoLoc.mapper;
 
 import java.util.List;
 import java.util.Set;
-import java.util.stream.Collectors;
+
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.MappingTarget;
@@ -32,6 +32,6 @@ public interface VehiculeMapper {
     default List<Long> mapEquipements(Set<Equipement> equipements) {
         return equipements == null ? null : equipements.stream()
                 .map(Equipement::getIdEquipement)
-                .collect(Collectors.toList());
+                .toList();
     }
 }
