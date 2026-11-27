@@ -11,9 +11,9 @@ import tn.esprit.AutoLoc.web.dto.ContratDTO;
 public interface ContratMapper {
 
     @Mapping(source = "reservation.idReservation", target = "idReservation")
-    ContratDTO toDTO(Contrat entity);
+    ContratDTO toDTO(Contrat contrat);
 
-    List<ContratDTO> toDTOList(List<Contrat> entities);
+    List<ContratDTO> toDTOList(List<Contrat> contrats);
 
     @Mapping(target = "idContrat", ignore = true)
     @Mapping(target = "reservation", ignore = true)
@@ -23,5 +23,5 @@ public interface ContratMapper {
     @Mapping(target = "idContrat", ignore = true)
     @Mapping(target = "reservation", ignore = true)
     @Mapping(target = "paiements", ignore = true)
-    void updateEntity(ContratDTO dto, @MappingTarget Contrat entity);
+    void updateEntity(ContratDTO dto, @MappingTarget Contrat contrat);
 }

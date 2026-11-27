@@ -43,19 +43,19 @@ public class VehiculeController {
         return vehiculeService.findById(id);
     }
 
-    @Operation(summary = "Lister les véhicules associés à un contrat")
-    @ApiResponse(responseCode = "200", description = "Liste des véhicules")
-    @ApiResponse(responseCode = "404", description = "Contrat introuvable")
+    @Operation(summary = "Consulter le véhicule associé à un contrat")
+    @ApiResponse(responseCode = "200", description = "Véhicule trouvé")
+    @ApiResponse(responseCode = "404", description = "Contrat ou véhicule associé introuvable")
     @GetMapping("/contrat/{idContrat}")
-    public List<VehiculeDTO> findByContratId(@PathVariable Long idContrat) {
+    public VehiculeDTO findByContratId(@PathVariable Long idContrat) {
         return vehiculeService.findByContratId(idContrat);
     }
 
-    @Operation(summary = "Lister les véhicules associés à une maintenance")
-    @ApiResponse(responseCode = "200", description = "Liste des véhicules")
-    @ApiResponse(responseCode = "404", description = "Maintenance introuvable")
+    @Operation(summary = "Consulter le véhicule associé à une maintenance")
+    @ApiResponse(responseCode = "200", description = "Véhicule trouvé")
+    @ApiResponse(responseCode = "404", description = "Maintenance ou véhicule associé introuvable")
     @GetMapping("/maintenance/{idMaintenance}")
-    public List<VehiculeDTO> findByMaintenanceId(@PathVariable Long idMaintenance) {
+    public VehiculeDTO findByMaintenanceId(@PathVariable Long idMaintenance) {
         return vehiculeService.findByMaintenanceId(idMaintenance);
     }
 

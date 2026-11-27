@@ -12,6 +12,6 @@ public interface IVehiculeService {
     void deleteById(Long id);
     VehiculeDTO affecterAAgence(Long idVehicule, Long idAgence);
     VehiculeDTO affecterEquipementAVehicule(Long idVehicule, EquipementDTO equipementDTO);
-    List<VehiculeDTO> findByContratId(Long idContrat);
-    List<VehiculeDTO> findByMaintenanceId(Long idMaintenance);
+    VehiculeDTO findByContratId(Long idContrat);
+    VehiculeDTO findByMaintenanceId(Long idMaintenance);
 }

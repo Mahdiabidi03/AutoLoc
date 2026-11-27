@@ -22,13 +22,11 @@ public interface VehiculeMapper {
     @Mapping(target = "idVehicule", ignore = true)
     @Mapping(target = "agence", ignore = true)
     @Mapping(target = "equipements", ignore = true)
-    @Mapping(target = "maintenances", ignore = true)
     Vehicule toEntity(VehiculeDTO dto);
 
     @Mapping(target = "idVehicule", ignore = true)
     @Mapping(target = "agence", ignore = true)
     @Mapping(target = "equipements", ignore = true)
-    @Mapping(target = "maintenances", ignore = true)
     void updateEntity(VehiculeDTO dto, @MappingTarget Vehicule entity);
 
     default List<Long> mapEquipements(Set<Equipement> equipements) {

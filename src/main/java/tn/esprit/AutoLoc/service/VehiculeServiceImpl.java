@@ -101,22 +101,22 @@ public class VehiculeServiceImpl implements IVehiculeService {
 
     @Override
     @Transactional(readOnly = true)
-    public List<VehiculeDTO> findByContratId(Long idContrat) {
+    public VehiculeDTO findByContratId(Long idContrat) {
         Contrat contrat = contratRepository.findById(idContrat)
                 .orElseThrow(() -> new ResourceNotFoundException("Contrat", idContrat));
         if (contrat.getReservation() == null || contrat.getReservation().getVehicule() == null) {
-            return List.of();
+            throw new ResourceNotFoundException("Vehicule associé au contrat", idContrat);
         }
-        return vehiculeMapper.toDTOList(List.of(contrat.getReservation().getVehicule()));
+        return vehiculeMapper.toDTO(contrat.getReservation().getVehicule());
     }
-
     @Override
     @Transactional(readOnly = true)
-    public List<VehiculeDTO> findByMaintenanceId(Long idMaintenance) {
-        if (!maintenanceRepository.existsById(idMaintenance)) {
-            throw new ResourceNotFoundException("Maintenance", idMaintenance);
-        }
-        return vehiculeMapper.toDTOList(vehiculeRepository.findByMaintenancesIdMaintenance(idMaintenance));
+    public VehiculeDTO findByMaintenanceId(Long idMaintenance) {
+        maintenanceRepository.findById(idMaintenance)
+                .orElseThrow(() -> new ResourceNotFoundException("Maintenance", idMaintenance));
+        Vehicule vehicule = vehiculeRepository.findByMaintenanceId(idMaintenance)
+                .orElseThrow(() -> new ResourceNotFoundException("Vehicule", idMaintenance));
+        return vehiculeMapper.toDTO(vehicule);
     }
 
     private Vehicule getEntity(Long id) {

@@ -1,6 +1,7 @@
 package tn.esprit.AutoLoc.web.controller;
 
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.stream.Collectors;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -34,7 +35,6 @@ public class GlobalExceptionHandler {
     }
 
     private ResponseEntity<ErreurApi> construire(HttpStatus status, String message) {
-        return ResponseEntity.status(status)
-                .body(new ErreurApi(status.value(), message, LocalDateTime.now()));
+        return ResponseEntity.status(status).body(new ErreurApi(status.value(), message, LocalDateTime.now(ZoneId.systemDefault())));
     }
 }

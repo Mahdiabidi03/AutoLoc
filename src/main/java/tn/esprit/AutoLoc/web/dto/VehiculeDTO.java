@@ -34,7 +34,7 @@ public class VehiculeDTO {
     private CategorieVehicule categorie;
 
     @NotNull(message = "Le tarif journalier est obligatoire")
-    @PositiveOrZero(message = "Le tarif journalier doit être positif ou nul")
+    @PositiveOrZero(message = "Le tarif journalier ne peut pas être négatif")
     private BigDecimal tarifJournalier;
 
     @NotNull(message = "Le statut est obligatoire")
