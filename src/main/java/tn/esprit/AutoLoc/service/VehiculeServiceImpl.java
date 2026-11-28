@@ -114,26 +114,29 @@ public class VehiculeServiceImpl implements IVehiculeService {
     public VehiculeDTO findByMaintenanceId(Long idMaintenance) {
         maintenanceRepository.findById(idMaintenance)
                 .orElseThrow(() -> new ResourceNotFoundException("Maintenance", idMaintenance));
-        Vehicule vehicule = vehiculeRepository.findVehiculesByMaintenanceIdJPQL(idMaintenance).stream()
-                .findFirst()
+        Vehicule vehicule = vehiculeRepository.findVehiculeByMaintenanceIdJPQL(idMaintenance)
                 .orElseThrow(() -> new ResourceNotFoundException("Vehicule", idMaintenance));
         return vehiculeMapper.toDTO(vehicule);
     }
 
     @Override
     @Transactional(readOnly = true)
-    public List<VehiculeDTO> findVehiculesByMaintenanceIdJPQL(Long idMaintenance) {
+    public VehiculeDTO findVehiculeByMaintenanceIdJPQL(Long idMaintenance) {
         maintenanceRepository.findById(idMaintenance)
                 .orElseThrow(() -> new ResourceNotFoundException("Maintenance", idMaintenance));
-        return vehiculeMapper.toDTOList(vehiculeRepository.findVehiculesByMaintenanceIdJPQL(idMaintenance));
+        Vehicule vehicule = vehiculeRepository.findVehiculeByMaintenanceIdJPQL(idMaintenance)
+                .orElseThrow(() -> new ResourceNotFoundException("Vehicule", idMaintenance));
+        return vehiculeMapper.toDTO(vehicule);
     }
 
     @Override
     @Transactional(readOnly = true)
-    public List<VehiculeDTO> findVehiculesByMaintenanceIdSQL(Long idMaintenance) {
+    public VehiculeDTO findVehiculeByMaintenanceIdSQL(Long idMaintenance) {
         maintenanceRepository.findById(idMaintenance)
                 .orElseThrow(() -> new ResourceNotFoundException("Maintenance", idMaintenance));
-        return vehiculeMapper.toDTOList(vehiculeRepository.findVehiculesByMaintenanceIdSQL(idMaintenance));
+        Vehicule vehicule = vehiculeRepository.findVehiculeByMaintenanceIdSQL(idMaintenance)
+                .orElseThrow(() -> new ResourceNotFoundException("Vehicule", idMaintenance));
+        return vehiculeMapper.toDTO(vehicule);
     }
 
     private Vehicule getEntity(Long id) {

@@ -59,20 +59,20 @@ public class VehiculeController {
         return vehiculeService.findByMaintenanceId(idMaintenance);
     }
 
-    @Operation(summary = "Lister les véhicules associés à une maintenance (JPQL)")
-    @ApiResponse(responseCode = "200", description = "Liste des véhicules")
+    @Operation(summary = "Consulter le véhicule associé à une maintenance (JPQL)")
+    @ApiResponse(responseCode = "200", description = "Véhicule trouvé")
     @ApiResponse(responseCode = "404", description = "Maintenance introuvable")
     @GetMapping("/maintenance/{idMaintenance}/jpql")
-    public List<VehiculeDTO> findVehiculesByMaintenanceIdJPQL(@PathVariable Long idMaintenance) {
-        return vehiculeService.findVehiculesByMaintenanceIdJPQL(idMaintenance);
+    public VehiculeDTO findVehiculeByMaintenanceIdJPQL(@PathVariable Long idMaintenance) {
+        return vehiculeService.findVehiculeByMaintenanceIdJPQL(idMaintenance);
     }
 
-    @Operation(summary = "Lister les véhicules associés à une maintenance (SQL)")
-    @ApiResponse(responseCode = "200", description = "Liste des véhicules")
+    @Operation(summary = "Consulter le véhicule associé à une maintenance (SQL)")
+    @ApiResponse(responseCode = "200", description = "Véhicule trouvé")
     @ApiResponse(responseCode = "404", description = "Maintenance introuvable")
     @GetMapping("/maintenance/{idMaintenance}/sql")
-    public List<VehiculeDTO> findVehiculesByMaintenanceIdSQL(@PathVariable Long idMaintenance) {
-        return vehiculeService.findVehiculesByMaintenanceIdSQL(idMaintenance);
+    public VehiculeDTO findVehiculeByMaintenanceIdSQL(@PathVariable Long idMaintenance) {
+        return vehiculeService.findVehiculeByMaintenanceIdSQL(idMaintenance);
     }
 
     @Operation(summary = "Créer un véhicule")
