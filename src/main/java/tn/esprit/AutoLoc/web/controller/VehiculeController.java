@@ -59,6 +59,22 @@ public class VehiculeController {
         return vehiculeService.findByMaintenanceId(idMaintenance);
     }
 
+    @Operation(summary = "Lister les véhicules associés à une maintenance (JPQL)")
+    @ApiResponse(responseCode = "200", description = "Liste des véhicules")
+    @ApiResponse(responseCode = "404", description = "Maintenance introuvable")
+    @GetMapping("/maintenance/{idMaintenance}/jpql")
+    public List<VehiculeDTO> findVehiculesByMaintenanceIdJPQL(@PathVariable Long idMaintenance) {
+        return vehiculeService.findVehiculesByMaintenanceIdJPQL(idMaintenance);
+    }
+
+    @Operation(summary = "Lister les véhicules associés à une maintenance (SQL)")
+    @ApiResponse(responseCode = "200", description = "Liste des véhicules")
+    @ApiResponse(responseCode = "404", description = "Maintenance introuvable")
+    @GetMapping("/maintenance/{idMaintenance}/sql")
+    public List<VehiculeDTO> findVehiculesByMaintenanceIdSQL(@PathVariable Long idMaintenance) {
+        return vehiculeService.findVehiculesByMaintenanceIdSQL(idMaintenance);
+    }
+
     @Operation(summary = "Créer un véhicule")
     @ApiResponse(responseCode = "201", description = "Véhicule créé")
     @ApiResponse(responseCode = "400", description = "Données invalides")

@@ -114,9 +114,26 @@ public class VehiculeServiceImpl implements IVehiculeService {
     public VehiculeDTO findByMaintenanceId(Long idMaintenance) {
         maintenanceRepository.findById(idMaintenance)
                 .orElseThrow(() -> new ResourceNotFoundException("Maintenance", idMaintenance));
-        Vehicule vehicule = vehiculeRepository.findByMaintenanceId(idMaintenance)
+        Vehicule vehicule = vehiculeRepository.findVehiculesByMaintenanceIdJPQL(idMaintenance).stream()
+                .findFirst()
                 .orElseThrow(() -> new ResourceNotFoundException("Vehicule", idMaintenance));
         return vehiculeMapper.toDTO(vehicule);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<VehiculeDTO> findVehiculesByMaintenanceIdJPQL(Long idMaintenance) {
+        maintenanceRepository.findById(idMaintenance)
+                .orElseThrow(() -> new ResourceNotFoundException("Maintenance", idMaintenance));
+        return vehiculeMapper.toDTOList(vehiculeRepository.findVehiculesByMaintenanceIdJPQL(idMaintenance));
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<VehiculeDTO> findVehiculesByMaintenanceIdSQL(Long idMaintenance) {
+        maintenanceRepository.findById(idMaintenance)
+                .orElseThrow(() -> new ResourceNotFoundException("Maintenance", idMaintenance));
+        return vehiculeMapper.toDTOList(vehiculeRepository.findVehiculesByMaintenanceIdSQL(idMaintenance));
     }
 
     private Vehicule getEntity(Long id) {
